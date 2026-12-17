@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import cookieParser from "cookie-parser";
+import { rateLimit } from "express-rate-limit";
 
 const User = mongoose.model("User", new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
@@ -11,6 +12,15 @@ const User = mongoose.model("User", new mongoose.Schema({
 
 const app = express();
 app.use(express.json(), cookieParser());
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutos
+  limit: 10,
+  skipSuccessfulRequests: true, // solo cuentan los intentos fallidos
+  message: { error: "Demasiados intentos. Espera 15 minutos." },
+});
+
+app.use(["/api/login", "/api/register"], authLimiter);
 
 const cookieOptions = {
   httpOnly: true,
