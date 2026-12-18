@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { authenticate } from "../api";
+import Background from "../components/Background";
 import Logo from "../components/Logo";
 import PasswordField from "../components/PasswordField";
-import Background from "../components/Background";
 
 export default function Register({ onLogin }) {
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const soon = () => setNotice("Coming soon");
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -43,6 +45,14 @@ export default function Register({ onLogin }) {
         <button className="primary" disabled={busy}>
           {busy ? "Creating account..." : "Create account"}
         </button>
+
+        <div className="divider">or</div>
+
+        <div className="socials">
+          <button type="button" className="secondary" onClick={soon}>Continue with Google</button>
+          <button type="button" className="secondary" onClick={soon}>Continue with Apple</button>
+        </div>
+        {notice && <p className="notice" role="status">{notice}</p>}
 
         <p className="switch">
           Already have an account? <Link to="/auth">Login</Link>

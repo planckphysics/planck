@@ -33,7 +33,7 @@ export default function Auth({ onLogin }) {
         </div>
 
         <div className="field">
-          <label htmlFor="email">Email or username</label>
+          <label htmlFor="email">Email</label>
           <input id="email" name="email" type="text" autoComplete="username" required />
         </div>
 
