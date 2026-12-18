@@ -1,6 +1,6 @@
 :root {
   /* Paleta: cambia solo estas variables cuando tengas la definitiva */
-  --brand: #d93025;
+  --brand: #000;
   --on-brand: #ffffff;
   --ring: rgba(217, 48, 37, 0.45);
   --bg: #ffffff;
@@ -71,13 +71,13 @@ main {
 }
 
 .logo {
-  text-align: center;
-  font-size: clamp(2rem, 6.5vh, 3.4rem);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--brand);
-  line-height: 1;
-  margin-bottom: clamp(0.2rem, 1.2vh, 0.9rem);
+  --logo-h: clamp(2.4rem, 7.5vh, 4rem);
+  height: var(--logo-h);
+  width: calc(var(--logo-h) * 3.507);
+  margin: 0 auto clamp(0.2rem, 1.2vh, 0.9rem);
+  background-color: var(--text);
+  -webkit-mask: url("/Logotype.svg") center / contain no-repeat;
+  mask: url("/Logotype.svg") center / contain no-repeat;
 }
 
 .subtitle {

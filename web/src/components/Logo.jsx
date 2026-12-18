@@ -1,3 +1,3 @@
 export default function Logo() {
-  return <div className="logo">PLANCK</div>;
+  return <div className="logo" role="img" aria-label="Planck" />;
 }
