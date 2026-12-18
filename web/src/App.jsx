@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { getMe, logout } from "./api";
 import Landing from "./pages/Landing";
+import Background from "./components/Background";
 import Auth from "./pages/Auth";
+import Register from "./pages/Register";
 import Home from "./pages/Home";
 
 export default function App() {
@@ -24,6 +26,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={user ? <Navigate to="/home" replace /> : <Landing />} />
         <Route path="/auth" element={user ? <Navigate to="/home" replace /> : <Auth onLogin={setUser} />} />
+        <Route path="/register" element={user ? <Navigate to="/home" replace /> : <Register onLogin={setUser} />} />
         <Route path="/home" element={user ? <Home user={user} onLogout={handleLogout} /> : <Navigate to="/auth" replace />} />
       </Routes>
     </BrowserRouter>
