@@ -1,7 +1,7 @@
 :root {
   /* Paleta: cambia solo estas variables cuando tengas la definitiva */
   --brand: #000;
-  --on-brand: #ffffff;
+  --on-brand: #fff;
   --ring: rgba(217, 48, 37, 0.45);
   --bg: #ffffff;
   --card: #f0f0f3;
@@ -23,7 +23,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --brand: #e5493f;
+    --brand: #fff;
+    --on-brand: #000;
     --ring: rgba(229, 73, 63, 0.6);
     --bg: #0f0f11;
     --card: #1b1b1f;
