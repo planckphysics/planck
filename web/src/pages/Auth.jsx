@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { authenticate } from "../api";
 import { t, errorText } from "../i18n";
 import Background from "../components/Background";
+import BackLink from "../components/BackLink";
 import Logo from "../components/Logo";
 import PasswordField from "../components/PasswordField";
 
@@ -27,6 +28,7 @@ export default function Auth({ onLogin }) {
   return (
     <main>
       <Background />
+      <BackLink to="/" />  
       <form className="card" onSubmit={handleSubmit}>
         <Logo />
 

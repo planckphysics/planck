@@ -244,6 +244,21 @@ button:focus-visible, a:focus-visible {
 
 .notice { margin: 0; text-align: center; color: var(--muted); font-size: 0.87em; }
 
+.back {
+  position: absolute;
+  top: clamp(0.75rem, 2.5vh, 1.5rem);
+  left: clamp(0.75rem, 2.5vw, 1.5rem);
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: var(--radius);
+  transition: color 0.15s ease;
+}
+.back:hover { color: var(--text); }
+.back svg { width: 1.4rem; height: 1.4rem; }
+
 @media (pointer: coarse) {
   input { font-size: 1rem; }
 }

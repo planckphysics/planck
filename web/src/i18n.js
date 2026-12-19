@@ -30,6 +30,7 @@ const messages = {
     error_too_many_attempts: "Too many attempts. Try again in 15 minutes.",
     error_network: "Could not connect to the server",
     error_server: "Something went wrong. Please try again.",
+    back: "Back",
   },
   es: {
     email: "Correo electrónico",
@@ -62,6 +63,7 @@ const messages = {
     error_too_many_attempts: "Demasiados intentos. Inténtalo de nuevo en 15 minutos.",
     error_network: "No se pudo conectar con el servidor",
     error_server: "Algo salió mal. Inténtalo de nuevo.",
+    back: "Atrás",
   },
   fr: {
     email: "E-mail",
@@ -94,6 +96,7 @@ const messages = {
     error_too_many_attempts: "Trop de tentatives. Réessayez dans 15 minutes.",
     error_network: "Impossible de se connecter au serveur",
     error_server: "Une erreur est survenue. Veuillez réessayer.",
+    back: "Retour",
   },
 };
 
