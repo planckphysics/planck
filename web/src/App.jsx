@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { getMe, logout } from "./api";
+import { t } from "./i18n";
 import Landing from "./pages/Landing";
 import Background from "./components/Background";
 import Auth from "./pages/Auth";
@@ -19,7 +20,7 @@ export default function App() {
     if (res.ok) setUser(null);
   }
 
-  if (user === undefined) return <p>Cargando...</p>;
+  if (user === undefined) return <p>{t("loading")}</p>;
 
   return (
     <BrowserRouter>

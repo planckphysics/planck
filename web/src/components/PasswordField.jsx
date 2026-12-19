@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { t } from "../i18n";
 
 function Eye() {
   return (
@@ -25,7 +26,7 @@ function EyeSlash() {
 
 export default function PasswordField({
   name = "password",
-  label = "Password",
+  label = t("password"),
   autoComplete,
 }) {
   const id = useId();
@@ -46,7 +47,7 @@ export default function PasswordField({
         <button
           type="button"
           className="eye"
-          aria-label={visible ? "Hide password" : "Show password"}
+          aria-label={visible ? t("hidePassword") : t("showPassword")}
           onClick={() => setVisible(!visible)}
         >
           {visible ? <EyeSlash /> : <Eye />}

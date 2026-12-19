@@ -4,13 +4,20 @@ export async function getMe() {
 }
 
 export async function authenticate(action, body) {
-  const res = await fetch(`/api/${action}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error);
+  let res;
+  try {
+    res = await fetch(`/api/${action}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw Object.assign(new Error("network"), { code: "network" });
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw Object.assign(new Error(data.error ?? "server"), { code: data.code ?? "server" });
+  }
   return data;
 }
 

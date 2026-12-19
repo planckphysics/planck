@@ -1,10 +1,13 @@
 import { Link } from "react-router";
+import { t } from "../i18n";
 
 export default function Landing() {
   return (
     <main>
-      <h1>Inicio sin login</h1>
-      <Link to="/auth">Entrar</Link>
+      <div>
+        <h1>{t("home")}</h1>
+        <Link to="/auth">{t("login")}</Link>
+      </div>
     </main>
   );
 }
